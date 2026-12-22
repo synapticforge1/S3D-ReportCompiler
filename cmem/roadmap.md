@@ -189,7 +189,7 @@ fixed, the drive path at HEAD replaced, `maintenance.strategy gc` set, the ★ b
    publish, test legs dropped; Linux: WSL; npm: "Digest match"): slot file, issues file + privacy
    gate, R1–R9 moved, review gate + local gates in `publish.ts`, `ci.yml` retired, review words,
    `platforms.md`, README `Tested on:` (release.md § "How a release is made"). Found on the way: #129,
-   #130 (both fixed). Left: Chrome in WSL (owner, `sudo apt`). Was: **H37** items (a)–(g): `review-process.md` from the final standard;
+   #130 (both fixed). Chrome in WSL: installed 2026-12-22. Was: **H37** items (a)–(g): `review-process.md` from the final standard;
    `cmem/review-issues.md` gitignored + a privacy gate; open known-issues moved there; a review
    step in `publish.ts`; `ci.yml`'s test jobs removed and `publish.yml`'s "ci.yml passed" check
    replaced (a changed release job: rehearse first, never mid-release); the review words in Owner

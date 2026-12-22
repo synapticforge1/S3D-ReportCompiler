@@ -62,7 +62,7 @@ and on Node 22.18 / 24 / 26 (fnm), the runtime matrix, the npm package rebuilt, 
 - `npm` — id-token: write — that artifact; skip if npm has it from this commit (gitHead); `npm publish` (OIDC); the
   provenance read-back, **fatal**
 
-Every tool sha256-pinned (Bun 1.4.4, Deno 2.9.8, Node 24.21.0); the two actions left
+Every tool sha256-pinned (Bun 1.5.0, Deno 2.9.8, Node 24.21.0); the two actions left
 (`upload-artifact`, `download-artifact`) pinned to commits; `permissions: {}` at the top;
 token-less clones; scripts in the write-token jobs fetched alone at the commit; every request
 limited to 30 s (`github-api.ts`) or `--max-time`. Each commit of main is its own concurrency

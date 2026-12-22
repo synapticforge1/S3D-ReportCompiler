@@ -194,6 +194,14 @@ precisely the condition bug #11 introduced the "no file means failure" check for
 would have reported a successful build.
 
 
+### The H33 release-guard test times out when this checkout holds many loose git objects (2026-12-22)
+
+"H33: the release pushes main only…" sets up 19 clones of the checkout. With 2,253 loose objects one set-up took
+19 to 46 s on Windows, on Bun 1.5.0, Bun 1.4.4 and Node 24 alike, so the test passed its 300 s limit and failed.
+The same test, unmodified, passed in 79 s from a packed clone of the same commit. Not a Bun regression.
+Cure: pack the objects (`git repack -d`), not a longer limit. ✅ Done here 2026-12-22 (2,253 loose → 150): the test
+passes in 107 s. If it times out again, check `git count-objects -v`; `bun run release` refuses while it fails.
+
 ## Open issues
 
 Open review findings (R1–R9, from T1-3 on 2026-11-12) live in the git-ignored `cmem/review-issues.md` since

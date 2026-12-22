@@ -220,7 +220,7 @@ you keep a clone: it builds the npm package from your working tree and installs 
   |---|---|---|
   | Node 22 | **22.13 or later since 1.1.0** — its `pdfjs-dist` 6 requires it (the npm package declares `node >=22.13.0`); 1.0.4 ran on 22.6 or later (measured) | **22.18 or later** (the first 22.x that runs `.ts` with no flag) |
   | Node 24, Node 26 | ✅ | ✅ |
-  | Bun | 1.4.4 (the version measured; Bun has no LTS line) | 1.4.4 |
+  | Bun | 1.5.0 (the version measured; Bun has no LTS line) | 1.5.0 |
   | Deno | 2.9 LTS (2.9.8 measured) | 2.9 LTS |
 
   `bun run runtimes` re-checks a clone against Node's own LTS schedule — see

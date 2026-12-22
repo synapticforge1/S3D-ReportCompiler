@@ -1,6 +1,6 @@
 # STATE: s3d-reportcompiler
 
-Updated: 2026-11-19, at the end of the session (H38 memory migration; H37 review standard and release path)
+Updated: 2026-12-22 (Bun 1.5.0: every pin moved, gates run)
 
 ## Version
 - Released: 1.5.0 on 2026-11-10 (JSR and npm, provenance on both); the next release gates to a MINOR
@@ -17,7 +17,7 @@ Updated: 2026-11-19, at the end of the session (H38 memory migration; H37 review
 - Run for: target 1 (T1-3), under the 2026-11-12 process; H37's standard applies from the next round
 - Position: none in progress; `Review complete: none` (the release refuses until a review completes)
 - Open issues: 9 (R1–R9 in `cmem/review-issues.md`, from T1-3)
-- Platforms passed: win-x64 (local); linux-x64 Ubuntu (CI's last runs, every test job green on `e6fcbd5`)
+- Platforms passed on `668362a`, Bun 1.5.0, 2026-12-22: linux-x64 (WSL) 115 of 115; win-x64 113, 2 skipped
 
 ## Next
 1. Re-run #128's three checks: the 36ft report natively (PASS, every link with a destination), the samples, the suite
@@ -26,7 +26,6 @@ Updated: 2026-11-19, at the end of the session (H38 memory migration; H37 review
 4. The class-B re-check 3, groups B–F ([native-renderer.md](native-renderer.md) "Needed either way")
 
 ## Waiting on owner
-- Chrome in WSL (`sudo apt install …`), so the release runs the Linux suite (platforms.md)
 - The GitHub Support request to drop pre-purge commits (H19)
 - The release level and the word "release" for T1-4
 

@@ -83,6 +83,10 @@ variable), then `node|bun node_modules/@jrmarcum/s3d-reportcompiler/main.js <rep
 and an `import` of `.` and `./runtime`. It belongs in the release path once there is one off
 Deno (bun-migration step 6) — it is the check that would have caught #27–#29.
 
+**Re-run 2026-12-22 on Bun 1.5.0** (Windows): `runtimes` PASS on Node 22.18, 22, 24, 26 and Bun, one baked
+document (`487321f24fb9`); `npm:prove` PASS on those and Node 22.13, for the npm package built from `main`.
+Deno and the JSR package were not re-run.
+
 Not a support promise, by design: Bun has no LTS line (the version on PATH is tested); Deno's is
 whatever `deno upgrade lts` names. Node lines leave the matrix when the schedule ends them, and
 `engines.node` must be raised then too (22 ends 2027-04-30).

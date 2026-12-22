@@ -1,6 +1,6 @@
 # platforms.md: where s3d-reportcompiler runs, and what each platform needs
 
-Last verified: 2026-11-19. The support matrix (workspace review standard § 12, letter H37 (g)), then a note
+Last verified: 2026-12-22. The support matrix (workspace review standard § 12, letter H37 (g)), then a note
 per platform where there is something to say. The IDs, statuses and machine roles are the workspace's,
 `../workspace/cmem/platforms.md`. Settings stay in code: each carries a comment naming its platform IDs, so
 `git grep -n "Platform: "` finds every one. Machine names and paths: `cmem/local/` only.
@@ -13,14 +13,14 @@ per platform where there is something to say. The IDs, statuses and machine role
 | `win-arm64` | pending | none (pure TypeScript) | no machine yet |
 | `mac-x64` | pending | none (pure TypeScript) | no machine yet (Intel Mac) |
 | `mac-arm64` | pending | none (pure TypeScript) | no machine yet (arm64 Mac) |
-| `linux-x64` | tested | none (pure TypeScript) | GitHub's `ubuntu-latest` runners (CI, last on `e6fcbd5`, 2026-11-19); WSL next |
+| `linux-x64` | tested | none (pure TypeScript) | WSL Ubuntu 26.04.1, 2026-12-22 (Bun 1.5.0, 115 of 115); before that GitHub's `ubuntu-latest` runners |
 | `linux-arm64` | pending | none (pure TypeScript) | no machine yet |
 
 - **What "tested" covers:** the full suite and the sample build. The package is pure source (JSR and npm), so
   there is no per-platform build; what is platform-dependent is the OS calls in `src/report_runtime.ts` (the
   `host` module of letter H39, to be named `host.ts`) and the Chrome route.
 - **Per engine (letter H39):** what the package computes is tested per JavaScript engine — V8 (Node 22.18,
-  24.21, 26.12 through fnm; Deno) and JavaScriptCore (Bun 1.4.4) — not per platform. The arm64 rows move to
+  24.21, 26.12 through fnm; Deno) and JavaScriptCore (Bun 1.5.0) — not per platform. The arm64 rows move to
   `runtime` once `host`'s self-check has passed on that OS; until then they are `pending`.
 - **The Chrome route stays OS-dependent** (H39): a report with maths or a drawing is printed by an installed
   Chrome or Edge, which the tool finds per OS. It is tested on each OS claimed for it.
@@ -32,7 +32,7 @@ per platform where there is something to say. The IDs, statuses and machine role
 
 | Runtime | Version | Engine | Where it runs |
 | --- | --- | --- | --- |
-| Bun | 1.4.4 | JavaScriptCore | dev machine (installed by scoop) |
+| Bun | 1.5.0 | JavaScriptCore | dev machine (installed by scoop) |
 | Node | 22.18 (the floor), 24.21, 26.12 | V8 | dev machine, through fnm (installed by scoop) |
 | Deno | 2.9 LTS | V8 | CI's JSR checks and runtime legs (owner goal: no Deno dependency locally) |
 | Browser | any with ES modules | varies | the core only (`src/report_core.ts`); no file system |
@@ -42,12 +42,12 @@ per platform where there is something to say. The IDs, statuses and machine role
 | Distro | glibc | Status | Tested on |
 | --- | --- | --- | --- |
 | Ubuntu, GitHub's `ubuntu-latest` | as the runner image gives it | tested: every test job green on `e6fcbd5` (run 44635013545) | CI, retired 2026-11-19 |
-| Ubuntu in WSL (26.04.1 LTS on 2026-11-19) | 2.43 | tested: the POSIX-only tests, 2026-11-07/08 (version then not recorded) | dev machine's WSL |
+| Ubuntu 26.04.1 LTS in WSL | 2.43 | tested: the full suite, 115 of 115, in a clone of `668362a` on WSL's own disk, 2026-12-22 | dev machine's WSL |
 
 **From 2026-11-19 the Linux runs are WSL's** (owner: "WSL Ubuntu locally"): `bun run release` runs the suite
-there when WSL has Bun (installed 2026-11-19 at `~/.bun/bin`, the pinned 1.4.4 zip, sha256-checked) and a
-Chrome on its PATH. ⏳ **Chrome in WSL is not installed** — it needs `sudo apt` (the owner's); until then the
-release prints "linux-x64: not run, not claimed".
+there when WSL has Bun (at `~/.bun/bin`; 1.5.0 on 2026-12-22) and a Chrome on its PATH (159, installed by
+the owner 2026-12-22). ⏳ Not yet seen: the release runs the suite from the Windows checkout through `/mnt/d`,
+with the Windows `node_modules`; the 2026-12-22 pass was a clone on WSL's own disk with its own install.
 
 **glibc baseline (2.28):** unaffected. The package links nothing; it is source run by the user's runtime. Chrome
 is the user's own install.
