@@ -160,24 +160,26 @@ Workspace rules recorded here (2026-11-09; full text `../workspace/cmem/tooling-
   process, its recorded exceptions and every release: [release.md](release.md).
 
 
-## Owner commands: "commit", "push", "release" (owner, 2026-11-10)
+## Owner commands: "commit", "push", "merge to main", "release" (owner, 2026-11-10; amended 2026-11-27)
 
-🔒 Written into every project by the workspace session on the owner's direction (2026-11-10:
-"please write that into each project"; workspace `cmem/working-rules.md` Tooling rule 12, letter
-H34). When the owner says:
+🔒 The same four words in every project (workspace Tooling rule 12, letters H34 and H44). Each includes the one
+before it, and none goes further than its own word. When the owner says:
 
 - **"commit"** — first run "update the project memory files" (re-derive this repo's `cmem/` from
-  its current state), then commit to the branch being worked on. Nothing is pushed.
-- **"push"** — perform "commit", then merge the branch into `main`, then push `main` (and the
-  working branch) to GitHub (`origin`) and read it back with `git ls-remote`.
-- **"release"** — perform "push", then the release process: the workspace's
-  `cmem/release-process.md` §§ 5–8 — CI checks first, then CI pushes the tag, then the GitHub
-  Release page from the tag, then the publish to the registry — recorded in `cmem/release.md`
+  its current state), then commit to the branch being worked on. Nothing reaches GitHub.
+- **"push"** — "commit", then push the working branch to ITS OWN branch on GitHub (`origin`) and read it
+  back with `git ls-remote`. Nothing is merged; `main` does not change.
+- **"merge to main"** — "push", then, in this order: merge the work branch into `main`; push `main` and
+  read it back; delete the work branch on GitHub, then locally with `git branch -d` (never `-D`).
+- **"release"** — "merge to main" when the work is on a work branch, then the release process, from `main`:
+  the workspace's `cmem/release-process.md` §§ 5–8 — CI checks first, then CI pushes the tag, then the
+  GitHub Release page from the tag, then the publish to the registry — recorded in `cmem/release.md`
   § "Release History" (newest first, a summary of what changed). The level (patch / minor /
   major) is the owner's: ask if it was not given.
 
-Each command includes the one before it, and none goes further than its own word (a "commit"
-never pushes, a "push" never releases). This repo's own gate and merge rules apply at each step.
+**Already on `main`?** "push" pushes `main`; "merge to main" has nothing to merge or delete. **Only the work
+branch just merged is deleted:** release and review branches kept on GitHub as a record stay, and old
+branches are cleared only on the owner's word. This repo's own gate and merge rules apply at each step.
 
 ## Owner commands: the review words (owner, 2026-11-17; letter H37)
 

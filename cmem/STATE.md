@@ -11,7 +11,8 @@ Updated: 2026-12-22 (Bun 1.5.0: every pin moved, gates run)
 - Task 19, target 1 (a production release with both renderers): T1-3 review, after round 2
 - #128 (native in-page links) committed as `1b2dfe3`; its three runs were not recorded as seen
 - H37 in place: CI only publishes; `bun run release` reads the review record, then runs every gate locally
-- Workspace letters: H41–H43, H38, H37 done and answered; H39 not started
+- Workspace letters: H44, C49, H46 answered 2026-12-22. Open for us, in this order: C73 (`bun lint` replaces Biome),
+  H49 (attribution on tests and scripts), H39 (`host.ts`). Ours to close: C30, C34, C46
 
 ## Review
 - Run for: target 1 (T1-3), under the 2026-11-12 process; H37's standard applies from the next round

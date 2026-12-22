@@ -212,9 +212,10 @@ before 2026-11-19 is `../workspace/cmem/archive/workspace-correspondence-to-2026
   workspace's adoption is readable.
 - **C20 ✅ closed 2026-10-28** — `--config jsr.json` corrupts a package with dependencies: binaryang's
   `jsr-deno-exit-guide.md` F1 / § 4 carry the caveat (`39c127def`, was `a846dc68f`, on its `origin/main`); wasmtk's
-  `deno-exit-plan.md` P1 must prove its upload (`67686067a60`). Verified read-only by this repo.
+  `deno-exit-plan.md` P1 must prove its upload (`ff487d401`, was `67686067a60`). Verified read-only by this repo.
 - **C21 ✅ closed 2026-10-28** — six findings from task 12 steps 2–4: binaryang's guide § 5a carries
-  all six (`97c2c0375`, was `a3d338e8e`, five re-measured), wasmtk's plan maps each to a phase (`67686067a60`).
+  all six (`97c2c0375`, was `a3d338e8e`, five re-measured), wasmtk's plan maps each to a phase
+  (`ff487d401`, was `67686067a60` before wasmtk's 2026-11-20 history rewrite, letter C49).
   binaryang NARROWED (5) — only `jsr add`'s alias install is refused by npm 12 — re-measured here and
   carried into known-issues #27 and the README.
 - **C27 ✅ closed 2026-10-28** (filed as C26, renumbered after a collision) — five findings from

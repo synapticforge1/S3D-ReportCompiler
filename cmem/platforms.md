@@ -28,6 +28,16 @@ per platform where there is something to say. The IDs, statuses and machine role
   (<platform ID>)` per platform actually run — on the Release page, in its `release.md` entry, in the README —
   and "other platforms: not yet tested" for the rest.
 
+## How a platform run is made (letter H46)
+
+- **On another machine** (the Macs, the x86_64 Linux guest): in a test clone on that machine's own disk, never on
+  the project drive. From this folder: `bun ../workspace/tools/test-clone.ts <machine> prepare`, then in the clone
+  `bun install --frozen-lockfile` and `bun run test`. `prepare` takes committed code only.
+- **No `cmem/local/test-inputs.txt`:** no check needs a file git ignores. The suite passed 115 of 115 on
+  2026-12-22 in a fresh clone in WSL (the MathJax fonts are downloaded).
+- **WSL is not one of the tool's machines:** there, a plain `git clone` onto WSL's own disk, removed after the run.
+- Results are written here and in [release.md](release.md), on the drive; nothing git ignores is copied back.
+
 ## Runtimes
 
 | Runtime | Version | Engine | Where it runs |
