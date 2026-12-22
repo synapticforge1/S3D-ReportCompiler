@@ -567,7 +567,12 @@ export async function readRenderFonts(): Promise<RenderFonts> {
         bytes = new Uint8Array(await res.arrayBuffer());
       }
     } catch (err) {
-      throw new Error(`The renderer's font ${name} could not be read (${(err as Error).message}).`);
+      throw new Error(
+        `The renderer's font ${name} could not be read (${(err as Error).message}).`,
+        {
+          cause: err,
+        },
+      );
     }
     const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes as BufferSource));
     const hex = [...digest].map((b) => b.toString(16).padStart(2, "0")).join("");

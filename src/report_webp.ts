@@ -509,9 +509,9 @@ function applyAlpha(img: WebpPixels, chunk: Uint8Array): void {
     } else if (filter === 2) {
       for (let x = 0; x < width; x++) alpha[row + x] = (alpha[prev + x] + deltas[row + x]) & 0xff;
     } else {
-      let [top, topLeft, left] = [alpha[prev], alpha[prev], alpha[prev]];
+      let [topLeft, left] = [alpha[prev], alpha[prev]];
       for (let x = 0; x < width; x++) {
-        top = alpha[prev + x];
+        const top = alpha[prev + x];
         const g = left + top - topLeft;
         left = (deltas[row + x] + (g < 0 ? 0 : g > 255 ? 255 : g)) & 0xff;
         topLeft = top;

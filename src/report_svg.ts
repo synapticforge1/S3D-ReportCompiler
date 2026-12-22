@@ -2038,7 +2038,7 @@ function markerMatrix(
     return Number.isFinite(v) ? v : d;
   };
   const orient = (marker.attrs.get("orient") ?? "0").trim();
-  let rad = 0;
+  let rad: number;
   if (orient === "auto") rad = angle;
   else if (orient === "auto-start-reverse") rad = slot === 0 ? angle + Math.PI : angle;
   else rad = ((Number.parseFloat(orient) || 0) * Math.PI) / 180;

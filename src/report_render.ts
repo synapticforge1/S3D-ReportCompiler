@@ -3297,9 +3297,9 @@ class Layout {
         const s = this.styled(b.el);
         const pad = s.padding.map((p) => px(p, cbWidth));
         if (s.background && s.exact) out.rect(b.el.depth, b.x, at.y, b.w, h, s.background);
-        let bl = 0;
-        let bt = 0;
-        let bb = 0;
+        let bl: number;
+        let bt: number;
+        let bb: number;
         if (collapse) {
           const row2 = g.cells[ri];
           const [L, R] = this.collapsedEdges(row2, g.rows[ri], k, ts);

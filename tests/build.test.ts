@@ -578,7 +578,10 @@ async function lockAgainstRemoval(file: string): Promise<() => Promise<void>> {
   }
   const dir = dirname(file);
   chmodSync(dir, 0o555);
-  return async () => chmodSync(dir, 0o755);
+  return () => {
+    chmodSync(dir, 0o755);
+    return Promise.resolve();
+  };
 }
 
 test("a render that writes nothing does not pass off a stale PDF", { timeout: TIMEOUT }, () => {
@@ -9243,7 +9246,7 @@ test(
 test("review 5, group D: npm's numbers, and the timing hooks, before a release", async () => {
   const api = await import(pathToFileURL(join(ROOT, "scripts", "jsr-api.ts")).href);
   // 1. npm never reuses a number, an unpublished one included: its `time` keeps every one it saw.
-  const taken = async (handler: Handler) =>
+  const taken = (handler: Handler) =>
     withFakeJsr(handler, async (base) => {
       const before = process.env.S3D_NPM_API;
       process.env.S3D_NPM_API = base;

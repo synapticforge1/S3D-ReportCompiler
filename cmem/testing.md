@@ -12,7 +12,7 @@ Defaults resolve from the **working directory**, so which folder you stand in se
 bun run check                            # types (bun check)
 bun run test                             # the samples + every control (bun test; test:node = node --test)
 bun run format:check                     # formatting (main.ts, src/, scripts/) + its canary
-bun run lint                             # Biome + its canary
+bun run lint                             # bun lint + its canary
 bun run runtimes                         # every Node LTS line and Bun — one baked document
 bun run compat                           # api-surface.txt current? floor since the last tag
 bun run npm:build && bun run npm:prove   # the npm tarball, installed and run
@@ -22,6 +22,15 @@ cd tests && bun ../main.ts               # the 13 committed samples
 cd local && bun ../main.ts               # the real 48-report set
 cd local && node ../main.ts              # same, on Node
 ```
+
+**The lint is `bun lint` since 2026-12-22** (letter C73; Biome before): the rules are in `bunfig.toml`, the paths in
+package.json's `lint`. Its canary's planted file must NOT be git-ignored: `bun lint` skips ignored files. Biome
+rules with no `bun lint` equivalent, so no longer checked: `noUselessContinue`, `noThisInStatic`,
+`noUselessStringRaw`, `noDynamicNamespaceImportAccess`, `noRedundantUseStrict`, `noStringCaseMismatch`.
+
+**Running the suite in parallel parts** (by test name, one process each) is safe: each process has its own temp
+folder. In a fresh clone run one build first: "review 5, group B: report names…" copies the font cache a build
+leaves in the checkout, and fails if it runs before any (seen 2026-12-22 on Linux).
 
 **Every test runs HERE, not on GitHub (🔒 since 2026-11-19, letter H37: "CI only publishes").**
 `bun run release` runs them all before it pushes (release.md § "How a release is made"): the suite on

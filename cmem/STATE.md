@@ -11,14 +11,15 @@ Updated: 2026-12-22 (Bun 1.5.0: every pin moved, gates run)
 - Task 19, target 1 (a production release with both renderers): T1-3 review, after round 2
 - #128 (native in-page links) committed as `1b2dfe3`; its three runs were not recorded as seen
 - H37 in place: CI only publishes; `bun run release` reads the review record, then runs every gate locally
-- Workspace letters: H44, C49, H46 answered 2026-12-22. Open for us, in this order: C73 (`bun lint` replaces Biome),
+- Workspace letters: H44, C49, H46, C73 (`bun lint` replaced Biome) answered 2026-12-22. Open for us, in this order:
   H49 (attribution on tests and scripts), H39 (`host.ts`). Ours to close: C30, C34, C46
 
 ## Review
 - Run for: target 1 (T1-3), under the 2026-11-12 process; H37's standard applies from the next round
 - Position: none in progress; `Review complete: none` (the release refuses until a review completes)
 - Open issues: 9 (R1–R9 in `cmem/review-issues.md`, from T1-3)
-- Platforms passed on `668362a`, Bun 1.5.0, 2026-12-22: linux-x64 (WSL) 115 of 115; win-x64 113, 2 skipped
+- Platforms passed 2026-12-22 on Bun 1.5.0, the C73 change included: linux-x64 (WSL) 115 of 115; win-x64 113,
+  2 skipped (POSIX only)
 
 ## Next
 1. Re-run #128's three checks: the 36ft report natively (PASS, every link with a destination), the samples, the suite

@@ -28,7 +28,7 @@
     "verify-release": "bun scripts/verify-release.ts",
     "format": "bun fmt main.ts src scripts tests/build.test.ts tests/controls/*.ts",
     "format:check": "bun fmt --check main.ts src scripts tests/build.test.ts tests/controls/*.ts && bun scripts/check-format-canary.ts",
-    "lint": "bunx @biomejs/biome@2.5.15 lint --error-on-warnings && bun scripts/check-lint-canary.ts",
+    "lint": "bun lint --max-warnings 0 main.ts src scripts tests/build.test.ts tests/controls && bun scripts/check-lint-canary.ts",
     "runtimes": "bun scripts/check-runtimes.ts",
     "privacy": "bun scripts/check-privacy.ts",
     "cmem": "bun scripts/check-cmem.ts",

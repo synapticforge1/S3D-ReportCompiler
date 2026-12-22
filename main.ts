@@ -653,7 +653,9 @@ async function fontBytes(url: string, cacheRoot: string): Promise<Uint8Array> {
     bytes = new Uint8Array(await res.arrayBuffer());
   } catch (e) {
     if ((e as Error).name === "TimeoutError") {
-      throw new Error(`${url} did not download within ${FONT_FETCH_TIMEOUT_MS / 1000} s`);
+      throw new Error(`${url} did not download within ${FONT_FETCH_TIMEOUT_MS / 1000} s`, {
+        cause: e,
+      });
     }
     throw e;
   }
@@ -2440,7 +2442,7 @@ async function readPdf(
     const psName = new Map<string, string>();
     const fontName = (id: string) => {
       if (!psName.has(id)) {
-        let name = "";
+        let name: string;
         try {
           const store = id.startsWith("g_") ? page.commonObjs : page.objs;
           name = String((store.get(id) as { name?: unknown } | null)?.name ?? "");

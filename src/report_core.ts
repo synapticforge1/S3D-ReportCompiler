@@ -4296,10 +4296,10 @@ function readSourceTally(raw: string): {
 } {
   const svgSources: string[] = [];
   const svgAncestors: string[][] = [];
-  let body = "";
+  let body: string;
   const words = new Map<string, number>();
   const numbers = new Map<string, number>();
-  let pairs = new Map<string, number>();
+  let pairs: Map<string, number>;
   let expectedImages = 0;
   const imageSources: string[] = [];
   {
