@@ -30,6 +30,7 @@
     "format:check": "bun fmt --check main.ts src scripts tests/build.test.ts tests/controls/*.ts && bun scripts/check-format-canary.ts",
     "lint": "bun lint --max-warnings 0 main.ts src scripts tests/build.test.ts tests/controls && bun scripts/check-lint-canary.ts",
     "runtimes": "bun scripts/check-runtimes.ts",
+    "headers": "bun scripts/check-headers.ts",
     "privacy": "bun scripts/check-privacy.ts",
     "cmem": "bun scripts/check-cmem.ts",
     "serve": "npx --yes serve@14.2.4 ."

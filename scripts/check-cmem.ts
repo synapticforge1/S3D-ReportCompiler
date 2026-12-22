@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // check-cmem.ts — size gate for a project's cmem folder.
 // Run from the repository root:  bun scripts/check-cmem.ts [cmem-dir] [--summary]
 // Exit code 0 when every limit holds, 1 otherwise. No dependencies.

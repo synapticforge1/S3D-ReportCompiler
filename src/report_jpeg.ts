@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * Lossless JPEG re-optimisation: a sequential Huffman-coded JPEG written again with Huffman tables
  * built for its own data, every DCT coefficient -- and so every pixel -- unchanged (owner,

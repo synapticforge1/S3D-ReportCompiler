@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // The sample's diagram, given a gradient, a clip path and an arrowhead marker,
 // each used through url(#id) -- in a presentation attribute, an inline style and
 // a quoted form. The bake renames every id (r0-...), so every reference has to

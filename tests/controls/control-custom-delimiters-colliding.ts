@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // A report whose MathJax setup declares delimiters this script has never seen:
 //   display  {{ .. }}   (braces are regex metacharacters -- tests escaping)
 //   inline   %% .. %%

@@ -4,6 +4,17 @@ All runtime dependencies are **permissive**. Verified from the registry and the 
 files, not from memory — licensing is exactly the kind of fact that changes and that matters
 commercially.
 
+## Attribution covers the tests too (letter H49, 2026-12-22)
+
+Everything committed carries its attribution, because a clone redistributes it: tests, fixtures and scripts too.
+
+- **Sources** open with `Copyright (c) 2026 Jon Marcum` and `SPDX-License-Identifier: MIT` (owner, 2026-12-22);
+  `src/report_webp.ts` says `MIT AND BSD-3-Clause`, being ported in part from libwebp. `bun run headers` checks
+  them, and is a gate of `bun run release`.
+- **Test data** is described in `tests/PROVENANCE.md`; new or rebuilt data updates it. No compiled module is committed.
+- ⏳ **Open, the owner's:** the 13 sample reports hold SkyCiv's own page template. Whether SkyCiv's terms allow
+  publishing exported reports is not recorded anywhere.
+
 ## Runtime dependencies
 
 Columns: Package · Version · Licence · Notes.

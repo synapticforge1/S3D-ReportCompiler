@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT AND BSD-3-Clause
 /**
  * WebP decoding for the verification's pixel check (roadmap task 18 group 7b; owner, 2026-11-08:
  * "Can we build a method for verifying the SVG, GIF and WebP file types also?" -- by OWN decoders):

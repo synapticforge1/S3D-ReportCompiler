@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * The build and every control, as tests (bun-migration step 5; 🔒 owner 2026-10-26: "yes add the
  * test suite"). `node:test` + `node:assert` only, so the same file runs on both runners:
@@ -8418,6 +8420,46 @@ test(
     assert.ok(took < 10_000, `waited ${took} ms on a pipe the process no longer held`);
   },
 );
+
+test("the header gate: every source names its owner and licence, and a missing one is caught (H49)", async () => {
+  const gate = await import(pathToFileURL(join(ROOT, "scripts", "check-headers.ts")).href);
+  assert.deepEqual(gate.checkHeaders(ROOT).problems, []);
+  const dir = join(work, "headers");
+  mkdirSync(join(dir, "src"), { recursive: true });
+  mkdirSync(join(dir, "tests", "HTMLFilesToBeCompiled"), { recursive: true });
+  assert.equal(spawnSync("git", ["init", "-q", dir]).status, 0, "git init");
+  const [owner, mit] = gate.headerOf("src/a.ts");
+  const put = (f: string, text: string) => writeFileSync(join(dir, f), text);
+  put("src/good.ts", `#!/usr/bin/env bun\n${owner}\n${mit}\nexport {};\n`);
+  assert.deepEqual(gate.checkHeaders(dir), { read: 1, problems: [] });
+  // Each bad file alone, untracked: no lines, one line, another owner, the lines not on top; the
+  // file ported in part from libwebp under MIT alone; a page; a sample no note describes.
+  const bad: [string, string][] = [
+    ["src/none.ts", "export {};\n"],
+    ["src/one.ts", `${owner}\nexport {};\n`],
+    ["src/other.ts", `${owner.replace("Jon Marcum", "Someone Else")}\n${mit}\n`],
+    ["src/late.ts", `export {};\n${owner}\n${mit}\n`],
+    ["src/report_webp.ts", `${owner}\n${mit}\n`],
+    ["tests/page.html", "<!DOCTYPE html>\n<html></html>\n"],
+    ["tests/HTMLFilesToBeCompiled/member_0_report.html", "<html></html>\n"],
+  ];
+  for (const [f, text] of bad) {
+    put(f, text);
+    const { problems } = gate.checkHeaders(dir);
+    assert.equal(problems.length, 1, `${f}: ${problems.join("; ") || "not caught"}`);
+    assert.ok(problems[0].startsWith(`${f}: `), problems[0]);
+    rmSync(join(dir, f));
+  }
+  // --fix puts the lines under a `#!` line and a doctype, and only there.
+  put("src/fix.ts", "#!/usr/bin/env bun\nexport {};\n");
+  put("tests/fix.html", "<!DOCTYPE html>\n<html></html>\n");
+  gate.checkHeaders(dir, true);
+  assert.deepEqual(gate.checkHeaders(dir).problems, []);
+  assert.equal(
+    readFileSync(join(dir, "src", "fix.ts"), "utf8"),
+    `#!/usr/bin/env bun\n${owner}\n${mit}\nexport {};\n`,
+  );
+});
 
 test("private paths stay ignored by git", () => {
   // Client data, transcripts, build output, and the workspace's private memory folder. cmem/local/

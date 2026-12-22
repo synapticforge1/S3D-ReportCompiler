@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * Proves the npm TARBALL, not the tree (roadmap task 15) — the gate an npm publish must pass.
  *

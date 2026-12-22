@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // A report whose content is hidden by a rule the builder does not neutralise.
 // The bake step will succeed; only the conservation check can catch this.
 import { mkdir, readFile, writeFile } from "node:fs/promises";

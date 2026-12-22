@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // Same idea, but with delimiters that do not collide with LaTeX syntax:
 //   display  @@ .. @@      inline  %% .. %%
 import { mkdir, readFile, writeFile } from "node:fs/promises";

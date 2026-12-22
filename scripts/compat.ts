@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * The compatibility gate (workspace rule, 🔒 owner 2026-09-20; letter H6). "Backward compatible" is
  * a gate result, never a judgment made at bump time.

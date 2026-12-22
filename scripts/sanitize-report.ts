@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * Produces the committed sample reports in tests/HTMLFilesToBeCompiled/ from the
  * real client set in local/HTMLFilesToBeCompiled/ (which is git-ignored).

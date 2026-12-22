@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * Builds the npm copy of the package into dist/ (roadmap task 15; owner, 2026-10-28: "jsr remains
  * the same, npm is on synapticforge1"). JSR stays `@jrmarcum/s3d-reportcompiler`, published from

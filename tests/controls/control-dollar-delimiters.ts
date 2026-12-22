@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // Build a two-report set where the second uses a different (but equally valid)
 // template: display math via $$..$$ instead of [math]..[math], and a renamed
 // wrapper id.

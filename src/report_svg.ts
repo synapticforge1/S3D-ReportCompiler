@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * The verification's own reading of an inline SVG drawing, and its comparison with the paths and
  * text the finished PDF draws (roadmap task 18 group 8). Pure: no I/O, no DOM. Not part of the

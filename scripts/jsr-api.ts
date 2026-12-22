@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * The one JSR version lookup, shared by `publish.ts` (is this version already published?) and
  * `verify-release.ts` (is it attested?). Two copies had already drifted -- one called any 2xx

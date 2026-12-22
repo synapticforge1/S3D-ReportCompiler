@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * The npm package's digest: one sha256 over every file `bun run npm:build` writes into `dist/`, each
  * named by its path (sorted, `/` separators) and its own sha256. The release proves the package on

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * Proves `bun run lint` can fail: plants files inside the lint scope, each line built to break one
  * rule, and requires every rule to be reported on its own line.

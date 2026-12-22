@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * The privacy gate (workspace review standard, letter H37 § 10: "the privacy and credential scan" is a
  * GATE, run locally, not a review; H37 (b): it refuses `cmem/review-issues.md` tracked). Ported

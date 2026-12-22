@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * The release script: checks that `main` holds exactly one new commit, the bump `bun run bump`
  * made, then pushes `main` — and nothing else. GitHub Actions does the rest, in the owner's order
@@ -367,6 +369,7 @@ const gates: [string, string[]][] = [
   ["The type check", [...self, "run", "check"]],
   ["Formatting", [...self, "run", "format:check"]],
   ["Lint", [...self, "run", "lint"]],
+  ["The licence headers", [...self, "scripts/check-headers.ts"]],
   [
     "The privacy gate",
     [...self, "scripts/check-privacy.ts", ...(lastTag ? ["--commits", `${lastTag}..HEAD`] : [])],

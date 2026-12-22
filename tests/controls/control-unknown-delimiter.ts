@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // A report using a delimiter this script cannot know about: the tex2jax config
 // is removed and display math is wrapped in @@..@@. Nothing should match, so
 // the LaTeX must survive baking -- which the guard has to catch.

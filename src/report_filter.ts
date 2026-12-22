@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * The verification's own SVG filter primitives (roadmap task 18 group 8i), so a filtered element
  * -- which Chrome writes as ONE image of its filter's output (measured 2026-11-09) -- can be

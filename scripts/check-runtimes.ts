@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * Builds the committed sample reports from THIS clone on every supported runtime and requires
  * every build to PASS its own verification with a byte-identical baked document.

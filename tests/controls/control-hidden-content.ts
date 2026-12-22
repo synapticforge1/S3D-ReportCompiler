@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // A single report with its whole body suppressed by display:none -- a rule the
 // builder deliberately does not neutralise. Nothing else can supply the missing
 // tokens, so the conservation check has to catch this.

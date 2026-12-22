@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * Proves `bun run format:check` can fail, and that it can only touch what it should.
  *

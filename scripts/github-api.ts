@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * The GitHub REST API calls the release workflow makes, without the GitHub CLI.
  *

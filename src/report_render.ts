@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * A native renderer: the baked document to a PDF, with no browser (roadmap task 19: a scoped trial
  * from 2026-11-11, owner: "lets test a scoped trial and see if we can move this forward faster";

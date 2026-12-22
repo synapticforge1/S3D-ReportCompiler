@@ -13,6 +13,7 @@ bun run check                            # types (bun check)
 bun run test                             # the samples + every control (bun test; test:node = node --test)
 bun run format:check                     # formatting (main.ts, src/, scripts/) + its canary
 bun run lint                             # bun lint + its canary
+bun run headers                          # every source names its owner and licence (--fix adds it)
 bun run runtimes                         # every Node LTS line and Bun — one baked document
 bun run compat                           # api-surface.txt current? floor since the last tag
 bun run npm:build && bun run npm:prove   # the npm tarball, installed and run

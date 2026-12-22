@@ -1,4 +1,6 @@
 #!/usr/bin/env bun
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * @module
  *

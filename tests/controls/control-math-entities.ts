@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // The sample's own expressions, with every relational "<" and ">" written as the
 // entities &lt; / &gt; -- valid HTML, and what an editor or exporter that escapes
 // text produces. A browser's MathJax reads the decoded text, so the report renders

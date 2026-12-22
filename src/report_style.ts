@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * How a report's HTML text is styled, read from its source, and compared with how the PDF prints
  * it (roadmap task 18 group 9b; owner, 2026-11-09: "Text styling (weight, colour, size of HTML

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * Reads what `deno publish` would UPLOAD to JSR and refuses anything but this package, intact
  * (bun-migration step 7). publish.yml's `checks` runs it before the tag (ci.yml did until 2026-11-19); it needs Deno, so a developer

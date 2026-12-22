@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // export-transcript.ts
 //
 // Export a Claude Code session log to readable Markdown, into cmem/local/transcript/ --

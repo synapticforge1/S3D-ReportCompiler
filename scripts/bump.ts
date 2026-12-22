@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * Raises the `version` in jsr.json, propagates it to package.json + src/report_core.ts (by
  * importing sync-version.ts), builds the npm package and records its digest in npm-dist.sha256,

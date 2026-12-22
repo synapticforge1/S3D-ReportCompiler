@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // redact-paths.ts
 //
 // Replace absolute machine paths in an exported transcript with placeholders,

@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * The review gate (workspace review standard § 9, letter H37 (d): "the release tooling runs the review
  * set as its first step"). The review is agent work and cannot run inside a script, so

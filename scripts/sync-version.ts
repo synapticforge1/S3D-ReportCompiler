@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 /**
  * Reads `version` and `name` from jsr.json and writes them into:
  *   - package.json          (name + version fields)

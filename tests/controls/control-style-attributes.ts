@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // The sample with its stylesheets written the other ways HTML allows:
 //   - every head <style> as <style type="text/css"> (the same sheet to a browser);
 //   - the diagram's <style> likewise, its font-family quoted ("Arial", sans-serif);

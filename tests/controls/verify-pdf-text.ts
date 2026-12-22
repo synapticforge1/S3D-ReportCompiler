@@ -1,3 +1,5 @@
+// Copyright (c) 2026 Jon Marcum
+// SPDX-License-Identifier: MIT
 // verify-pdf-text.ts
 //
 // Dump what text a PDF actually contains, page by page. The standalone
